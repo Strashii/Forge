@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Forge
+Comment=Optimize your games safely.
+Exec=forge %f
+Icon=forge
+Terminal=false
+Categories=Utility;Game;
+MimeType=inode/directory;

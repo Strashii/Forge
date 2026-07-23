@@ -1,0 +1,26 @@
+# Theme and Colors based on Catppuccin Macchiato
+
+class Colors:
+    BASE = "#24273A"
+    MANTLE = "#1E2030"
+    SURFACE0 = "#363A4F"
+    SURFACE1 = "#494D64"
+    SURFACE2 = "#5B6078"
+    TEXT = "#CAD3F5"
+    SUBTEXT0 = "#A5ADCE"
+    SUBTEXT1 = "#B8C0E0"
+    
+    LAVENDER = "#B7BDF8"
+    BLUE = "#8AADF4"
+    SAPPHIRE = "#7DC4E4"
+    SKY = "#91D7E3"
+    TEAL = "#8BD5CA"
+    GREEN = "#A6E3A1"
+    YELLOW = "#EED49F"
+    PEACH = "#F5A97F"
+    MAROON = "#EE99A0"
+    RED = "#ED8796"
+    MAUVE = "#C6A0F6"
+    PINK = "#F5BDE6"
+    FLAMINGO = "#F0C6C6"
+    ROSEWATER = "#F4DBD6"

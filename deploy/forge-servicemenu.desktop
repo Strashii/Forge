@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=inode/directory;
+Actions=forge_optimize;
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+
+[Desktop Action forge_optimize]
+Name=Forge — Optimize Game
+Icon=forge
+Exec=forge %f

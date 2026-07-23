@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory;
+Actions=RenPyForgeAnalyze;
+X-KDE-Submenu=RenPyForge
+
+[Desktop Action RenPyForgeAnalyze]
+Name=Analizar Proyecto Ren'Py
+Icon=utilities-terminal
+Exec=renpyforge analyze "%f" --format gui
