@@ -1,9 +1,8 @@
-# Forge 🚀
+# Forge
 
-> **Forge is an intelligent asset optimization tool for Ren'Py projects.**
-> 
+> Forge is an intelligent asset optimization tool for Ren'Py projects.
 > Reduce project size while preserving references, protecting your original files, and validating the optimized result before you trust it.
-> 
+>
 > *Created by Strashii*
 
 ```text
@@ -16,31 +15,36 @@ Integrity            PASS
 
 ## Features
 
-- 🛡️ **Zero-Risk Staging:** Forge operates on an isolated copy of your game. Your original project remains completely untouched.
-- 🔗 **Reference Intelligence:** Dynamically analyzes your Ren'Py scripts to understand exactly where and how images and audio files are used, ensuring no references are broken during compression.
-- ⚙️ **Adaptive Optimization Strategies:** Intelligently switches between formats (WebP, lossy/lossless PNG, OGG, MP3) depending on the nature of the asset and its references.
-- ✅ **Strict Integrity Gates:** Rigorous post-optimization validation ensures the internal structure and scripting logic remain pristine. If validation fails, Forge clearly rejects the optimization.
-- 🐧 **Native Linux Integration:** Distributed as a portable `AppImage` with deep KDE Dolphin integration. Optimize games straight from your context menu!
+- **Safe Workspace Staging**: Forge works entirely on a temporary copy of your game. Your original files are never touched or modified.
+- **Reference Intelligence**: Reads and parses your `.rpy` scripts to understand exactly how images and audio files are referenced. If an asset is resolved dynamically or via string concatenation, Forge protects it to prevent breaking the game.
+- **Adaptive Optimization**: Automatically selects the best safe compression method (converting PNG to WebP, optimizing lossy/lossless PNG, or downmixing and compressing OGG/MP3 audio) based on the asset type and its usage.
+- **Integrity Validation**: Runs a full structure and reference validation check after optimization. If anything looks off or could fail at runtime, the optimization is rejected immediately.
+- **Desktop Integration**: Includes a simple integration script for KDE Plasma. Once registered, you can right-click any project folder in Dolphin and select "Forge — Optimize Game".
+- **Single Instance Enforcement**: Runs a local daemon to handle arguments cleanly. If you trigger an optimization while Forge is already running, the path is sent to the existing window instead of launching a redundant process.
 
-## Installation (Linux)
+## Installation
 
-Forge requires zero setup and no Python environment.
+Forge is packaged as a standalone Linux AppImage. No Python environment or pip setup is required.
 
-1. Download the latest `Forge-x86_64.AppImage`.
-2. Mark it as executable:
+1. Grab the latest `Forge-x86_64.AppImage` from the Releases section.
+2. Make it executable:
    ```bash
    chmod +x Forge-x86_64.AppImage
    ```
-3. Run the application!
+3. Run it.
 
-### Optional KDE Integration
-If you are on KDE Plasma, Forge includes a built-in integration script to add it to your application launcher and your Dolphin right-click menu:
+*(Note: Forge expects `ffmpeg` to be installed on your system for audio operations).*
+
+### KDE Integration
+To register the app launcher shortcut and context menu action in Dolphin:
 ```bash
 ./scripts/install_kde.sh
 ```
 
-## "Optimization is optional. Preservation is mandatory."
-Forge evolved from a simple script into a robust optimization engine. It exists to guarantee peace of mind: it will rather skip optimizing an asset than risk breaking your game.
+## Why Forge?
+*"Optimization is optional. Preservation is mandatory."*
+
+Most image and audio compressors operate blindly. Forge was built because naive optimization breaks game scripts, dictionary keys, and dynamic asset lookups. Forge prioritizes game integrity above all else—it will choose to leave an asset uncompressed rather than risk making the game crash.
 
 ---
 **License:** MIT
